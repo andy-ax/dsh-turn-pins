@@ -1,0 +1,6 @@
+﻿# 本地测试产物（复现台、调试截图），不进仓库
+_test/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

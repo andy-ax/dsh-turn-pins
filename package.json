@@ -1,0 +1,48 @@
+{
+  "name": "dsh-turn-pins",
+  "version": "0.1.0",
+  "description": "Pin chat responses into a draggable floating list and jump back to them.",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "screenshots.json",
+    "assets"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andy-ax/dsh-turn-pins.git"
+  },
+  "homepage": "https://github.com/andy-ax/dsh-turn-pins#readme",
+  "bugs": {
+    "url": "https://github.com/andy-ax/dsh-turn-pins/issues"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-chat"
+      ]
+    }
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "pin",
+    "pinned",
+    "chat"
+  ]
+}
