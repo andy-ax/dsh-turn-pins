@@ -121,7 +121,7 @@ div[data-chat-group-part="response"]:hover .${PKG}-btn{opacity:.65}
 
 /* 短暂提示（上限提醒等） */
 .${PKG}-notice{
-  position:fixed; z-index:2147483001; padding:6px 10px; border-radius:6px;
+  position:fixed; z-index:62; padding:6px 10px; border-radius:6px;
   background:var(--tp-text); color:var(--tp-bg); font-size:12px; line-height:1.4;
   box-shadow:var(--tp-shadow); opacity:0; transition:opacity .18s ease; pointer-events:none;
 }
@@ -129,7 +129,7 @@ div[data-chat-group-part="response"]:hover .${PKG}-btn{opacity:.65}
 
 /* 首次使用提示 */
 .${PKG}-hint{
-  position:fixed;z-index:2147483000;max-width:230px;padding:8px 12px;border-radius:8px;
+  position:fixed;z-index:61;max-width:230px;padding:8px 12px;border-radius:8px;
   background:var(--tp-bg);border:1px solid var(--tp-line);box-shadow:var(--tp-shadow);
   color:var(--tp-text);font-size:12.5px;line-height:1.5;
   opacity:0;transition:opacity .2s ease;pointer-events:none;
@@ -145,7 +145,10 @@ div[data-chat-group-part="response"]:hover .${PKG}-btn{opacity:.65}
 
 /* 浮动面板 */
 .${PKG}-root{
-  position:fixed; z-index:2147483000; font-size:13px;
+  /* 层级要压过聊天内容、又必须低于宿主的浮层：
+     内容区 ≤40，面板内浮层 100，设置弹窗 900/1000，菜单 1100。
+     选 60 落在这个空档里，宿主弹窗打开时就不会被我们盖住。 */
+  position:fixed; z-index:60; font-size:13px;
   font-family:inherit; line-height:1.6;
 }
 .${PKG}-ball{
